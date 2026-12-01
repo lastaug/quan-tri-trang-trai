@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quản Trị Trang Trại — Hệ thống Ôn tập & Luyện thi</title>
+  <link rel="stylesheet" href="./styles/app.css?v=20261201_01" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Sidebar (Desktop) & Drawer (Mobile) -->
+    <aside id="sidebar" class="sidebar" aria-label="Điều hướng chính"></aside>
+    <div id="sidebar-backdrop" class="sidebar-backdrop" hidden></div>
+
+    <!-- Main Content Area -->
+    <div class="main-wrapper">
+      <header id="app-header" class="app-header"></header>
+      <main id="main-content" class="main-content" tabindex="-1"></main>
+    </div>
+
+    <!-- Focus Mode Restore Pill -->
+    <button id="focus-restore-btn" class="focus-restore-pill apple-btn-press" hidden title="Hiện lại thanh điều hướng">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+      <span>Hiện điều hướng</span>
+    </button>
+  </div>
+
+  <script type="module" src="./src/main.js?v=20261201_01"></script>
+</body>
+</html>
