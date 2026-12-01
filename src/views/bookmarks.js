@@ -3,12 +3,12 @@ import { state, toggleBookmark } from "../state.js?v=20261201_01";
 import { createPopover } from "../components/popover.js?v=20261201_01";
 import { escapeHtml, getStatusBadge } from "../utils.js?v=20261201_01";
 
-let chapterFilter = "all";
+let bmChapterFilter = "all";
 
 export function renderBookmarks(container, allQuestions) {
   let list = allQuestions.filter((q) => state.bookmarks.includes(q.id));
-  if (chapterFilter !== "all") {
-    list = list.filter((q) => q.chapter === Number(chapterFilter));
+  if (bmChapterFilter !== "all") {
+    list = list.filter((q) => q.chapter === Number(bmChapterFilter));
   }
 
   container.innerHTML = `
@@ -42,13 +42,13 @@ export function renderBookmarks(container, allQuestions) {
   container.querySelector("#bm-filter-slot").appendChild(
     createPopover({
       id: "bm-ch-pop",
-      value: chapterFilter,
+      value: bmChapterFilter,
       options: [
         { value: "all", label: "Tất cả các chương" },
         ...CHAPTERS.map((c) => ({ value: String(c.id), label: c.code }))
       ],
       onChange: (v) => {
-        chapterFilter = v;
+        bmChapterFilter = v;
         renderBookmarks(container, allQuestions);
       }
     })

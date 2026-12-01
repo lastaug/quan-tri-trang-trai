@@ -2772,7 +2772,7 @@ function renderExamResult(container, allQuestions) {
 
 
 
-let chapterFilter = "all";
+let waChapterFilter = "all";
 let retryQueue = null;
 let retryIndex = 0;
 
@@ -2835,8 +2835,8 @@ function renderWrongAnswers(container, allQuestions) {
     const p = state.progress[q.id];
     return p && p.wrongCount > 0;
   });
-  if (chapterFilter !== "all") {
-    wrongList = wrongList.filter((q) => q.chapter === Number(chapterFilter));
+  if (waChapterFilter !== "all") {
+    wrongList = wrongList.filter((q) => q.chapter === Number(waChapterFilter));
   }
 
   container.innerHTML = `
@@ -2876,13 +2876,13 @@ function renderWrongAnswers(container, allQuestions) {
   container.querySelector("#wa-filter-slot").appendChild(
     createPopover({
       id: "wa-ch-pop",
-      value: chapterFilter,
+      value: waChapterFilter,
       options: [
         { value: "all", label: "Tất cả các chương" },
         ...CHAPTERS.map((c) => ({ value: String(c.id), label: c.code }))
       ],
       onChange: (v) => {
-        chapterFilter = v;
+        waChapterFilter = v;
         renderWrongAnswers(container, allQuestions);
       }
     })
@@ -2909,12 +2909,12 @@ function renderWrongAnswers(container, allQuestions) {
 
 
 
-let chapterFilter = "all";
+let bmChapterFilter = "all";
 
 function renderBookmarks(container, allQuestions) {
   let list = allQuestions.filter((q) => state.bookmarks.includes(q.id));
-  if (chapterFilter !== "all") {
-    list = list.filter((q) => q.chapter === Number(chapterFilter));
+  if (bmChapterFilter !== "all") {
+    list = list.filter((q) => q.chapter === Number(bmChapterFilter));
   }
 
   container.innerHTML = `
@@ -2948,13 +2948,13 @@ function renderBookmarks(container, allQuestions) {
   container.querySelector("#bm-filter-slot").appendChild(
     createPopover({
       id: "bm-ch-pop",
-      value: chapterFilter,
+      value: bmChapterFilter,
       options: [
         { value: "all", label: "Tất cả các chương" },
         ...CHAPTERS.map((c) => ({ value: String(c.id), label: c.code }))
       ],
       onChange: (v) => {
-        chapterFilter = v;
+        bmChapterFilter = v;
         renderBookmarks(container, allQuestions);
       }
     })
@@ -2974,13 +2974,13 @@ function renderBookmarks(container, allQuestions) {
 
 
 let query = "";
-let chapterFilter = "all";
+let srChapterFilter = "all";
 let statusFilter = "all";
 
 function renderSearch(container, allQuestions) {
   const qLower = query.trim().toLowerCase();
   const filtered = allQuestions.filter((q) => {
-    if (chapterFilter !== "all" && q.chapter !== Number(chapterFilter)) return false;
+    if (srChapterFilter !== "all" && q.chapter !== Number(srChapterFilter)) return false;
     if (statusFilter === "verified" && q.verification_status !== "Đã xác minh") return false;
     if (statusFilter === "adjusted" && q.verification_status !== "Đã điều chỉnh") return false;
     if (statusFilter === "unverified" && q.verification_status !== "Chưa xác minh") return false;
@@ -3032,13 +3032,13 @@ function renderSearch(container, allQuestions) {
   container.querySelector("#sr-ch-slot").appendChild(
     createPopover({
       id: "sr-ch-pop",
-      value: chapterFilter,
+      value: srChapterFilter,
       options: [
         { value: "all", label: "Tất cả chương" },
         ...CHAPTERS.map((c) => ({ value: String(c.id), label: c.code }))
       ],
       onChange: (v) => {
-        chapterFilter = v;
+        srChapterFilter = v;
         renderSearch(container, allQuestions);
       }
     })

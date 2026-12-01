@@ -4,13 +4,13 @@ import { createPopover } from "../components/popover.js?v=20261201_01";
 import { escapeHtml, getStatusBadge } from "../utils.js?v=20261201_01";
 
 let query = "";
-let chapterFilter = "all";
+let srChapterFilter = "all";
 let statusFilter = "all";
 
 export function renderSearch(container, allQuestions) {
   const qLower = query.trim().toLowerCase();
   const filtered = allQuestions.filter((q) => {
-    if (chapterFilter !== "all" && q.chapter !== Number(chapterFilter)) return false;
+    if (srChapterFilter !== "all" && q.chapter !== Number(srChapterFilter)) return false;
     if (statusFilter === "verified" && q.verification_status !== "Đã xác minh") return false;
     if (statusFilter === "adjusted" && q.verification_status !== "Đã điều chỉnh") return false;
     if (statusFilter === "unverified" && q.verification_status !== "Chưa xác minh") return false;
@@ -62,13 +62,13 @@ export function renderSearch(container, allQuestions) {
   container.querySelector("#sr-ch-slot").appendChild(
     createPopover({
       id: "sr-ch-pop",
-      value: chapterFilter,
+      value: srChapterFilter,
       options: [
         { value: "all", label: "Tất cả chương" },
         ...CHAPTERS.map((c) => ({ value: String(c.id), label: c.code }))
       ],
       onChange: (v) => {
-        chapterFilter = v;
+        srChapterFilter = v;
         renderSearch(container, allQuestions);
       }
     })

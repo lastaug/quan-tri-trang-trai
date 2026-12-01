@@ -4,7 +4,7 @@ import { createPopover } from "../components/popover.js?v=20261201_01";
 import { renderQuestionCard } from "../components/questionView.js?v=20261201_01";
 import { escapeHtml } from "../utils.js?v=20261201_01";
 
-let chapterFilter = "all";
+let waChapterFilter = "all";
 let retryQueue = null;
 let retryIndex = 0;
 
@@ -67,8 +67,8 @@ export function renderWrongAnswers(container, allQuestions) {
     const p = state.progress[q.id];
     return p && p.wrongCount > 0;
   });
-  if (chapterFilter !== "all") {
-    wrongList = wrongList.filter((q) => q.chapter === Number(chapterFilter));
+  if (waChapterFilter !== "all") {
+    wrongList = wrongList.filter((q) => q.chapter === Number(waChapterFilter));
   }
 
   container.innerHTML = `
@@ -108,13 +108,13 @@ export function renderWrongAnswers(container, allQuestions) {
   container.querySelector("#wa-filter-slot").appendChild(
     createPopover({
       id: "wa-ch-pop",
-      value: chapterFilter,
+      value: waChapterFilter,
       options: [
         { value: "all", label: "Tất cả các chương" },
         ...CHAPTERS.map((c) => ({ value: String(c.id), label: c.code }))
       ],
       onChange: (v) => {
-        chapterFilter = v;
+        waChapterFilter = v;
         renderWrongAnswers(container, allQuestions);
       }
     })
